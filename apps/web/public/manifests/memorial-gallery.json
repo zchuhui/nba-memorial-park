@@ -28,13 +28,13 @@
     },
     "bundles": [
       {
-        "id": "kobe-statue-lod1",
+        "id": "kobe-statue-lod2",
         "priority": "critical",
         "kind": "glb",
         "profile": "mobile",
-        "url": "/assets/sha256/06f867ccd0dcad60127fb952564097de752d6ca39d6289057a26e0ab8637682f.glb",
-        "byteSize": 32724,
-        "checksum": "sha256:06f867ccd0dcad60127fb952564097de752d6ca39d6289057a26e0ab8637682f",
+        "url": "/assets/sha256/006a10e53d091aea96f2c82bdba331c3325a681f77682d468b324e611feaaa40.glb",
+        "byteSize": 1367956,
+        "checksum": "sha256:006a10e53d091aea96f2c82bdba331c3325a681f77682d468b324e611feaaa40",
         "dependencies": []
       },
       {
@@ -42,9 +42,9 @@
         "priority": "critical",
         "kind": "glb",
         "profile": "all",
-        "url": "/assets/sha256/b09d8c9c0c30d4dfe21fcad1d34294ec74fc8d57f4a1f4da4ef248cb8e8918e0.glb",
-        "byteSize": 2584332,
-        "checksum": "sha256:b09d8c9c0c30d4dfe21fcad1d34294ec74fc8d57f4a1f4da4ef248cb8e8918e0",
+        "url": "/assets/sha256/6b9e425c62c98ed913ee1fa6ddcef45cd5056c141b21c0422bf9bd38ddfb679f.glb",
+        "byteSize": 2798244,
+        "checksum": "sha256:6b9e425c62c98ed913ee1fa6ddcef45cd5056c141b21c0422bf9bd38ddfb679f",
         "dependencies": []
       },
       {
@@ -52,11 +52,23 @@
         "priority": "near",
         "kind": "glb",
         "profile": "desktop",
-        "url": "/assets/sha256/c1e47db30f86a5f3cfbf5adbec5a46e5366f7cdc64aeb1a7d3520caf6f35112d.glb",
-        "byteSize": 59736,
-        "checksum": "sha256:c1e47db30f86a5f3cfbf5adbec5a46e5366f7cdc64aeb1a7d3520caf6f35112d",
+        "url": "/assets/sha256/37068ec3d8ee896c410c4ebe1e4da882e676abea1e371fe7f715adff0b885fb7.glb",
+        "byteSize": 1879108,
+        "checksum": "sha256:37068ec3d8ee896c410c4ebe1e4da882e676abea1e371fe7f715adff0b885fb7",
         "dependencies": [
           "career-timeline"
+        ]
+      },
+      {
+        "id": "kobe-statue-lod1",
+        "priority": "optional",
+        "kind": "glb",
+        "profile": "all",
+        "url": "/assets/sha256/d65220b20b6e5f813b41ec6439257e3c85cd349b767c20a58426275d2db01193.glb",
+        "byteSize": 1598524,
+        "checksum": "sha256:d65220b20b6e5f813b41ec6439257e3c85cd349b767c20a58426275d2db01193",
+        "dependencies": [
+          "kobe-statue-lod2"
         ]
       },
       {
@@ -64,9 +76,9 @@
         "priority": "near",
         "kind": "glb",
         "profile": "all",
-        "url": "/assets/sha256/1b7ed69abf04328d88a4f3583c0ba98dc6fceffa501788261935885f10ec0d95.glb",
-        "byteSize": 2522444,
-        "checksum": "sha256:1b7ed69abf04328d88a4f3583c0ba98dc6fceffa501788261935885f10ec0d95",
+        "url": "/assets/sha256/932391c75877b86206b499b69d2a6b7a80de94de3e706f115d3971affa7e5074.glb",
+        "byteSize": 2798244,
+        "checksum": "sha256:932391c75877b86206b499b69d2a6b7a80de94de3e706f115d3971affa7e5074",
         "dependencies": [
           "career-timeline"
         ]
@@ -76,9 +88,9 @@
         "priority": "optional",
         "kind": "glb",
         "profile": "all",
-        "url": "/assets/sha256/bad1358aff9c24cdb0095f681cba2433a29855daa5fa55f72c9ebd7edfda56d3.glb",
-        "byteSize": 2535204,
-        "checksum": "sha256:bad1358aff9c24cdb0095f681cba2433a29855daa5fa55f72c9ebd7edfda56d3",
+        "url": "/assets/sha256/e6c8df32513902d1b1342351ed242839cb5be5f314eb71808cd3d26bcd52d655.glb",
+        "byteSize": 2798244,
+        "checksum": "sha256:e6c8df32513902d1b1342351ed242839cb5be5f314eb71808cd3d26bcd52d655",
         "dependencies": [
           "spirit-stories"
         ]

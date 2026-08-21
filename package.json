@@ -14,7 +14,10 @@
     "test": "pnpm -r test",
     "assets:validate": "node tools/validate-assets.mjs",
     "assets:budget": "node tools/check-budgets.mjs",
-    "assets:kobe": "node tools/generate-kobe-assets.mjs && node tools/optimize-kobe-assets.mjs && node tools/publish-kobe-assets.mjs",
+    "refs:kobe": "node tools/fetch-kobe-references.mjs",
+    "textures:kobe": "node tools/generate-kobe-pbr-textures.mjs",
+    "blender:kobe": "powershell -ExecutionPolicy Bypass -File tools/blender/run-blender.ps1 -Script tools/blender/build_kobe_character.py",
+    "assets:kobe": "pnpm textures:kobe && pnpm blender:kobe && node tools/generate-kobe-assets.mjs && node tools/optimize-kobe-assets.mjs && node tools/publish-kobe-assets.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm assets:validate && pnpm assets:budget && pnpm build"
   },
   "devDependencies": {
@@ -22,6 +25,7 @@
     "@gltf-transform/core": "4.4.2",
     "@gltf-transform/extensions": "4.4.2",
     "ktx2-encoder": "0.6.0",
+    "meshoptimizer": "1.0.1",
     "sharp": "0.35.3",
     "three": "0.185.1"
   }

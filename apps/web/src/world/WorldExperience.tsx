@@ -241,7 +241,7 @@ function KobeGalleryAssets({
 
   useEffect(() => {
     const mobile = window.matchMedia("(pointer: coarse)").matches;
-    const bundleIds = [mobile ? "kobe-statue-lod1" : "kobe-statue-lod0", "career-timeline", "spirit-stories", "quiet-memorial"];
+    const bundleIds = [mobile ? "kobe-statue-lod2" : "kobe-statue-lod0", "career-timeline", "spirit-stories", "quiet-memorial"];
     const bundles = bundleIds.map((id) => manifest.zone.bundles.find((bundle) => bundle.id === id));
     if (bundles.some((bundle) => !bundle)) {
       onRuntimeMessage("科比馆资源清单不完整，正在使用程序化替代展品。");
@@ -264,7 +264,7 @@ function KobeGalleryAssets({
         }
         scenes.forEach((scene) => trackObject(scene, scope));
         setAssets({ statue: statueGltf.scene, timeline: timelineGltf.scene, spirit: spiritGltf.scene, memorial: memorialGltf.scene });
-        onRuntimeMessage(`四段式科比馆就绪 · ${mobile ? "移动端 LOD1" : "桌面端 LOD0"} · 3×KTX2`);
+        onRuntimeMessage(`四段式科比馆就绪 · ${mobile ? "移动端 LOD2" : "桌面端 LOD0"} · 角色与场景 KTX2`);
       })
       .catch((reason: unknown) => {
         if (!cancelled) {
@@ -299,7 +299,7 @@ function KobeGalleryAssets({
       <primitive object={assets.timeline} position={[-8.72, 3, -5]} rotation={[0, Math.PI / 2, 0]} scale={[1.45, 0.82, 1]} />
       <primitive object={assets.spirit} position={[8.72, 3, -33.5]} rotation={[0, -Math.PI / 2, 0]} scale={[1, 0.82, 1]} />
       <primitive object={assets.memorial} position={[0, 3, -51.72]} scale={[1.18, 0.82, 1]} />
-      <group position={[0, 0, -23]} rotation={[0, Math.PI, 0]} scale={[0.86, 0.86, 0.86]}><primitive object={assets.statue} /></group>
+      <group position={[0, 0, -23]} scale={[0.86, 0.86, 0.86]}><primitive object={assets.statue} /></group>
     </group>
   );
 }
@@ -557,6 +557,8 @@ export function WorldExperience(props: WorldExperienceProps) {
       <fog attach="fog" args={[props.manifest.zone.id === "park-entry" ? "#111827" : "#080a10", 13, 42]} />
       <ambientLight intensity={props.manifest.zone.id === "park-entry" ? 1.15 : 1.05} />
       {props.manifest.zone.id === "memorial-gallery" && <hemisphereLight color="#8793bd" groundColor="#24170f" intensity={1.35} />}
+      {props.manifest.zone.id === "memorial-gallery" && <pointLight color="#ffd2ae" position={[2.8, 5.6, -19]} intensity={28} distance={10} decay={2} />}
+      {props.manifest.zone.id === "memorial-gallery" && <pointLight color="#8675d8" position={[-3.2, 5.1, -24.8]} intensity={18} distance={8} decay={2} />}
       <directionalLight position={[6, 11, 5]} intensity={props.manifest.zone.id === "park-entry" ? 2.2 : 3.2} castShadow={profile.shadows && props.manifest.zone.id === "park-entry"} shadow-mapSize={[1024, 1024]} />
       {props.manifest.zone.id === "memorial-gallery" && <KobeAtmosphere manifest={props.manifest} activeExhibitId={props.activeExhibitId} reducedMotion={props.reducedMotion} />}
       <Physics gravity={[0, -18, 0]}>
