@@ -18,6 +18,7 @@ export const resourceBundleSchema = z.object({
   url: z.string().min(1),
   byteSize: z.number().int().nonnegative(),
   checksum: z.string().regex(/^sha256:[a-f0-9]{64}$/),
+  profile: z.enum(["mobile", "desktop", "all"]).default("all"),
   fallback: z.string().min(1).optional(),
   dependencies: z.array(z.string().min(1)).default([]),
 });
@@ -30,11 +31,17 @@ export const storyCueSchema = z.object({
 export const exhibitSchema = z.object({
   id: z.string().min(1),
   placementId: z.string().min(1),
-  type: z.enum(["sculpture", "timeline", "memorial"]),
+  type: z.enum(["sculpture", "timeline", "honor", "story", "memorial"]),
+  section: z.enum(["timeline", "championships", "spirit", "memorial"]),
+  order: z.number().int().nonnegative(),
+  position: vector3Schema,
+  yearLabel: z.string().min(1).optional(),
+  unlockAfter: z.string().min(1).optional(),
   title: localizedTextSchema,
   prompt: localizedTextSchema,
   story: z.object({
     heading: localizedTextSchema,
+    description: localizedTextSchema,
     durationSeconds: z.number().positive(),
     cues: z.array(storyCueSchema).min(1),
   }),
@@ -77,6 +84,25 @@ export const worldManifestSchema = z.object({
   zones: z.array(z.object({ id: z.string().min(1), manifestUrl: z.string().min(1) })).min(1),
 });
 export type WorldManifest = z.infer<typeof worldManifestSchema>;
+
+export const athleteVenueSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  displayName: localizedTextSchema,
+  legacy: localizedTextSchema,
+  number: z.string().min(1).optional(),
+  accent: z.string().regex(/^#[a-fA-F0-9]{6}$/),
+  status: z.enum(["open", "building", "planned"]),
+  zoneId: z.string().min(1).optional(),
+});
+export type AthleteVenue = z.infer<typeof athleteVenueSchema>;
+
+export const athleteCatalogSchema = z.object({
+  schemaVersion: z.literal(1),
+  releaseId: z.string().min(1),
+  athletes: z.array(athleteVenueSchema).min(1),
+});
+export type AthleteCatalog = z.infer<typeof athleteCatalogSchema>;
 
 export function pickLocale(value: LocalizedText, locale: Locale): string {
   return value[locale] ?? value["zh-CN"];

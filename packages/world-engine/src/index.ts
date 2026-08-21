@@ -1,4 +1,11 @@
-import { worldManifestSchema, zoneManifestSchema, type WorldManifest, type ZoneManifest } from "@nba-memorial/contracts";
+import {
+  athleteCatalogSchema,
+  worldManifestSchema,
+  zoneManifestSchema,
+  type AthleteCatalog,
+  type WorldManifest,
+  type ZoneManifest,
+} from "@nba-memorial/contracts";
 
 export interface DisposableResource {
   dispose(): void;
@@ -92,6 +99,7 @@ export class ZoneResourceScope {
 
 export class ManifestRepository {
   private world: WorldManifest | undefined;
+  private athleteCatalog: AthleteCatalog | undefined;
   private readonly zones = new Map<string, ZoneManifest>();
   private readonly pending = new Map<string, Promise<ZoneManifest>>();
 
@@ -103,6 +111,19 @@ export class ManifestRepository {
     if (!response.ok) throw new Error(`World manifest request failed: ${response.status}`);
     this.world = worldManifestSchema.parse(await response.json());
     return this.world;
+  }
+
+  async loadAthleteCatalog(signal?: AbortSignal): Promise<AthleteCatalog> {
+    if (this.athleteCatalog) return this.athleteCatalog;
+    const response = await fetch("/content/athletes.json", { signal });
+    if (!response.ok) throw new Error(`Athlete catalog request failed: ${response.status}`);
+    const catalog = athleteCatalogSchema.parse(await response.json());
+    const world = await this.loadWorld(signal);
+    if (catalog.releaseId !== world.releaseId) {
+      throw new Error(`Athlete catalog release mismatch: expected ${world.releaseId}, got ${catalog.releaseId}`);
+    }
+    this.athleteCatalog = catalog;
+    return catalog;
   }
 
   async loadZone(zoneId: string, signal?: AbortSignal): Promise<ZoneManifest> {

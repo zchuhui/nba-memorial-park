@@ -1,35 +1,32 @@
-# 灰盒垂直切片实施状态
+# 科比馆优先切片实施状态
 
 版本：0.1.0  
 对应 release：`release-graybox-001`
 
 ## 已实施
 
-- pnpm workspace、固定依赖版本和统一检查入口。
-- `WorldManifest`、`ZoneManifest`、多语言文本、资源 checksum、byte size、fallback 和最低客户端版本合同。
-- 世界 manifest 与所有 Zone 的 `releaseId` 一致性检查，避免一次游览混用多个发布版本。
-- `park-entry` 与 `memorial-gallery` 两个独立局部坐标 Zone。
-- critical manifest 邻近预加载、可视过场、恢复点和加载错误页面。
-- 桌面 WASD、鼠标观察和 E 键交互；触屏方向键与拖动观察。
-- Rapier 胶囊玩家、简化静态 collider、安全封闭边界。
-- 自动导览、单个占位雕塑、占位旁白、统一字幕时间轴。
-- WebGL2 检测与共享内容合同驱动的 2D 导览。
-- Zone 私有 geometry/material 资源作用域、显式释放和运行时资源计数。
-- manifest 引用、文件 checksum、资源大小和移动 Zone 下载预算门禁。
+- 21 位 NBA 代表性巨星的内容目录，科比馆为 `open`，乔丹、詹姆斯、库里为 `building`，其余馆为 `planned`。
+- `park-entry` 与科比个人馆两个独立 Zone，支持预加载、可视过场、恢复点和错误回退。
+- 五章生涯时间长廊，章节依次解锁，图文、系统旁白与环境色同步变化。
+- 五座冠军光柱按 2000、2001、2002、2009、2010 顺序点亮；全部完成后移除通往后半馆的实体 collider 门禁。
+- 训练、伤病、坚持与创作四组原创精神故事，以及无自动音乐、无强刺激的静谧纪念空间。
+- 点灯、献花和 240 字留言交互；留言进入本地 `pending` 审核队列，不会未经审核公开。
+- 桌面 LOD0 与移动 LOD1 精细纪念雕塑；Meshopt 合批/几何压缩；三张 2K 环境全景 KTX2/UASTC + mipmap；Basis 转码器随站点发布。
+- SHA-256 内容地址、manifest byte size/checksum、profile 选择和 Zone 下载预算门禁。
+- 桌面 WASD、鼠标观察与 E 键交互；触屏方向键、拖动观察；共享内容合同驱动的 2D 导览。
+- Rapier 玩家与静态 collider，GLB geometry/material/texture 的 Zone 资源作用域与显式释放。
+- WebGL2 检测、程序化替代展品、运行时诊断和自动导览。
 
-## 有意未实施
+## 当前边界
 
-- 正式球星姓名、肖像、联盟/球队标识、雕塑、比赛影像、采访或音乐。
-- 后端 API、PostgreSQL、Redis、账号、留言和管理后台。
-- GLB/KTX2 正式资产流水线；当前 Zone 使用程序化灰盒，下载大小为零。
-- 多人同游、VR、商城和用户生成场景。
-
-这些项目属于后续里程碑，不应以本次灰盒通过替代权利、内容、API 或生产环境验收。
+- 乔丹、詹姆斯、库里及其他个人馆目前只有目录与状态入口，尚未建立各自的 Zone、资产和叙事。
+- 科比雕塑为程序生成的精细风格化纪念造型，不是扫描或写实数字人；旁白由浏览器系统语音合成。
+- 留言审核当前仅有本地待审核队列；暂无后端审核 API、数据库、账号、管理后台、多人同游、VR 或商城。
+- 当前素材用于内部概念制作；公开发行前仍需完成姓名、肖像、事实文本和分发渠道的权利审核。
 
 ## 下一门槛
 
-1. 在固定的 Windows 集显、桌面独显、iPhone 和 Android 设备矩阵执行冷缓存测试。
-2. 连续往返两个 Zone 20 次，确认 `active` 资源数稳定且 `disposed` 持续增加。
-3. 导入一个自有或已授权 GLB，执行 Meshopt/KTX2、checksum 与预算流水线。
-4. 固定身份、release 快照和国际化数据 ADR 后，再启动 Fastify/PostgreSQL API。
-5. 只有权利清单存在明确授权路径后，才允许正式球星资产进入 staging。
+1. 以同一内容合同建立乔丹馆 Zone，并复用 LOD、KTX2、checksum 与回退流水线。
+2. 在 Windows 集显/独显、iPhone 和 Android 真机执行冷缓存与 20 次 Zone 往返资源测试。
+3. 为科比馆补充独立录制旁白、后端留言审核与跨设备纪念计数。
+4. 确认公开版本的权利清单后，再替换或细化写实人物资产与历史媒体。

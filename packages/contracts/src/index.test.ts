@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickLocale, zoneManifestSchema } from "./index";
+import { athleteCatalogSchema, pickLocale, zoneManifestSchema } from "./index";
 
 const checksum = `sha256:${"a".repeat(64)}`;
 
@@ -74,5 +74,26 @@ describe("zoneManifestSchema", () => {
 describe("pickLocale", () => {
   it("falls back to Simplified Chinese", () => {
     expect(pickLocale({ "zh-CN": "纪念馆" }, "en-US")).toBe("纪念馆");
+  });
+});
+
+describe("athleteCatalogSchema", () => {
+  it("accepts an open venue and preserves its zone mapping", () => {
+    const catalog = athleteCatalogSchema.parse({
+      schemaVersion: 1,
+      releaseId: "release-graybox-001",
+      athletes: [{
+        id: "kobe-bryant",
+        slug: "kobe-bryant",
+        displayName: { "zh-CN": "科比·布莱恩特", "en-US": "Kobe Bryant" },
+        legacy: { "zh-CN": "曼巴精神", "en-US": "Mamba Mentality" },
+        number: "24",
+        accent: "#FDB927",
+        status: "open",
+        zoneId: "memorial-gallery",
+      }],
+    });
+
+    expect(catalog.athletes[0]?.zoneId).toBe("memorial-gallery");
   });
 });

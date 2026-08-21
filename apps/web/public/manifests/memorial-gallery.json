@@ -1,22 +1,87 @@
 {
   "schemaVersion": 1,
   "releaseId": "release-graybox-001",
-  "worldVersion": "2026.08.1",
+  "worldVersion": "2026.08.2",
   "minClientVersion": "0.1.0",
   "zone": {
     "id": "memorial-gallery",
-    "title": { "zh-CN": "24 号传奇展厅 · 占位", "en-US": "Legend No. 24 · Placeholder" },
-    "spawn": [0, 1.2, 5],
-    "bounds": { "min": [-10, 0, -11], "max": [10, 8, 11] },
+    "title": {
+      "zh-CN": "科比·布莱恩特纪念馆",
+      "en-US": "Kobe Bryant Memorial Hall"
+    },
+    "spawn": [
+      0,
+      1.2,
+      7
+    ],
+    "bounds": {
+      "min": [
+        -9,
+        0,
+        -52
+      ],
+      "max": [
+        9,
+        9,
+        11
+      ]
+    },
     "bundles": [
       {
-        "id": "gallery-graybox",
+        "id": "kobe-statue-lod1",
         "priority": "critical",
-        "kind": "procedural",
-        "url": "procedural://memorial-gallery",
-        "byteSize": 0,
-        "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "glb",
+        "profile": "mobile",
+        "url": "/assets/sha256/06f867ccd0dcad60127fb952564097de752d6ca39d6289057a26e0ab8637682f.glb",
+        "byteSize": 32724,
+        "checksum": "sha256:06f867ccd0dcad60127fb952564097de752d6ca39d6289057a26e0ab8637682f",
         "dependencies": []
+      },
+      {
+        "id": "career-timeline",
+        "priority": "critical",
+        "kind": "glb",
+        "profile": "all",
+        "url": "/assets/sha256/b09d8c9c0c30d4dfe21fcad1d34294ec74fc8d57f4a1f4da4ef248cb8e8918e0.glb",
+        "byteSize": 2584332,
+        "checksum": "sha256:b09d8c9c0c30d4dfe21fcad1d34294ec74fc8d57f4a1f4da4ef248cb8e8918e0",
+        "dependencies": []
+      },
+      {
+        "id": "kobe-statue-lod0",
+        "priority": "near",
+        "kind": "glb",
+        "profile": "desktop",
+        "url": "/assets/sha256/c1e47db30f86a5f3cfbf5adbec5a46e5366f7cdc64aeb1a7d3520caf6f35112d.glb",
+        "byteSize": 59736,
+        "checksum": "sha256:c1e47db30f86a5f3cfbf5adbec5a46e5366f7cdc64aeb1a7d3520caf6f35112d",
+        "dependencies": [
+          "career-timeline"
+        ]
+      },
+      {
+        "id": "spirit-stories",
+        "priority": "near",
+        "kind": "glb",
+        "profile": "all",
+        "url": "/assets/sha256/1b7ed69abf04328d88a4f3583c0ba98dc6fceffa501788261935885f10ec0d95.glb",
+        "byteSize": 2522444,
+        "checksum": "sha256:1b7ed69abf04328d88a4f3583c0ba98dc6fceffa501788261935885f10ec0d95",
+        "dependencies": [
+          "career-timeline"
+        ]
+      },
+      {
+        "id": "quiet-memorial",
+        "priority": "optional",
+        "kind": "glb",
+        "profile": "all",
+        "url": "/assets/sha256/bad1358aff9c24cdb0095f681cba2433a29855daa5fa55f72c9ebd7edfda56d3.glb",
+        "byteSize": 2535204,
+        "checksum": "sha256:bad1358aff9c24cdb0095f681cba2433a29855daa5fa55f72c9ebd7edfda56d3",
+        "dependencies": [
+          "spirit-stories"
+        ]
       }
     ],
     "exits": [
@@ -24,29 +89,783 @@
         "to": "park-entry",
         "trigger": "portal-park",
         "prefetchAt": 7,
-        "position": [0, 1, 9]
+        "position": [
+          0,
+          1,
+          9
+        ]
       }
     ],
     "qualityProfiles": {
-      "mobile": { "pixelRatioMax": 1.15, "shadows": false },
-      "desktop": { "pixelRatioMax": 1.6, "shadows": true }
+      "mobile": {
+        "pixelRatioMax": 1.15,
+        "shadows": false
+      },
+      "desktop": {
+        "pixelRatioMax": 1.6,
+        "shadows": true
+      }
     },
     "exhibits": [
       {
-        "id": "placeholder-legend-sculpture",
-        "placementId": "gallery-center-hero",
-        "type": "sculpture",
-        "title": { "zh-CN": "坚持的形状", "en-US": "The Shape of Perseverance" },
-        "prompt": { "zh-CN": "聆听占位故事", "en-US": "Listen to the placeholder story" },
+        "id": "career-arrival",
+        "placementId": "timeline-01",
+        "type": "timeline",
+        "section": "timeline",
+        "order": 1,
+        "position": [
+          -4.8,
+          1,
+          2
+        ],
+        "yearLabel": "1996—1999",
+        "title": {
+          "zh-CN": "启程",
+          "en-US": "Arrival"
+        },
+        "prompt": {
+          "zh-CN": "开启第一章：启程",
+          "en-US": "Open chapter one: Arrival"
+        },
         "story": {
-          "heading": { "zh-CN": "把每一次重复，变成前进", "en-US": "Turn every repetition into progress" },
-          "durationSeconds": 38,
+          "heading": {
+            "zh-CN": "启程：把远大目标带进联盟",
+            "en-US": "Arrival: carrying an enormous goal into the league"
+          },
+          "description": {
+            "zh-CN": "从年轻挑战者到被世界看见，第一章讲的是选择和适应。",
+            "en-US": "From young challenger to being seen, this chapter is about choice and adaptation."
+          },
+          "durationSeconds": 18,
           "cues": [
-            { "at": 0, "text": { "zh-CN": "这里还不是一座正式的球星雕塑。", "en-US": "This is not yet an official athlete sculpture." } },
-            { "at": 7, "text": { "zh-CN": "它是一块灰盒，用来验证空间、灯光、交互与声音。", "en-US": "It is a graybox used to verify space, light, interaction and sound." } },
-            { "at": 16, "text": { "zh-CN": "真正的纪念，不从夸张开始，而从准确、尊重和持续打磨开始。", "en-US": "A real memorial begins with accuracy, respect and persistent craft." } },
-            { "at": 27, "text": { "zh-CN": "当授权内容准备完成，这里将被替换为可追溯、可审核的正式叙事。", "en-US": "When licensed content is ready, this space will carry a traceable, reviewed story." } },
-            { "at": 36, "text": { "zh-CN": "灰盒验证完成。", "en-US": "Graybox verification complete." } }
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "一九九六年，科比选择直接走进最高水平的赛场。",
+                "en-US": "In 1996, Kobe chose to step directly onto basketball's highest stage."
+              }
+            },
+            {
+              "at": 6,
+              "text": {
+                "zh-CN": "天赋让人看见可能，训练才让可能逐渐变成能力。",
+                "en-US": "Talent revealed possibility; training slowly turned it into capability."
+              }
+            },
+            {
+              "at": 13,
+              "text": {
+                "zh-CN": "失误、替补和质疑，都成为下一次出手前的准备。",
+                "en-US": "Mistakes, bench minutes and doubt all became preparation for the next shot."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "career-dynasty",
+        "placementId": "timeline-02",
+        "type": "timeline",
+        "section": "timeline",
+        "order": 2,
+        "position": [
+          4.8,
+          1,
+          -1.5
+        ],
+        "yearLabel": "2000—2002",
+        "unlockAfter": "career-arrival",
+        "title": {
+          "zh-CN": "王朝淬炼",
+          "en-US": "Forged in a Dynasty"
+        },
+        "prompt": {
+          "zh-CN": "开启第二章：王朝淬炼",
+          "en-US": "Open chapter two: Dynasty"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "王朝淬炼：在胜利中学习责任",
+            "en-US": "Forged in a dynasty: learning responsibility through winning"
+          },
+          "description": {
+            "zh-CN": "三连冠时期，个人锋芒与团队责任开始同时增长。",
+            "en-US": "During the three-title run, individual brilliance and team responsibility grew together."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "连续的总决赛，把年轻球员推到最严苛的聚光灯下。",
+                "en-US": "Repeated Finals appearances placed a young player beneath the harshest spotlight."
+              }
+            },
+            {
+              "at": 6,
+              "text": {
+                "zh-CN": "关键时刻需要技术，也需要在压力里相信队友。",
+                "en-US": "Decisive moments require skill and trust in teammates under pressure."
+              }
+            },
+            {
+              "at": 13,
+              "text": {
+                "zh-CN": "三座冠军留下的，不只是结果，也是对标准的新认识。",
+                "en-US": "Three titles left more than results; they created a new understanding of standards."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "career-trials",
+        "placementId": "timeline-03",
+        "type": "timeline",
+        "section": "timeline",
+        "order": 3,
+        "position": [
+          -4.8,
+          1,
+          -5
+        ],
+        "yearLabel": "2003—2007",
+        "unlockAfter": "career-dynasty",
+        "title": {
+          "zh-CN": "独行与试炼",
+          "en-US": "Trials"
+        },
+        "prompt": {
+          "zh-CN": "开启第三章：独行与试炼",
+          "en-US": "Open chapter three: Trials"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "独行与试炼：承担每一次选择",
+            "en-US": "Trials: owning every choice"
+          },
+          "description": {
+            "zh-CN": "高得分、低谷和外界争论交织，能力与领导方式一同被重新审视。",
+            "en-US": "Scoring peaks, setbacks and public debate forced both ability and leadership to be reconsidered."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "这是个人能力急剧展开、团队却不断寻找方向的时期。",
+                "en-US": "Individual ability expanded dramatically while the team kept searching for direction."
+              }
+            },
+            {
+              "at": 6,
+              "text": {
+                "zh-CN": "八十一分之夜成为极致专注的符号，却不是问题的全部答案。",
+                "en-US": "The 81-point night became a symbol of extreme focus, but not the answer to every problem."
+              }
+            },
+            {
+              "at": 13,
+              "text": {
+                "zh-CN": "真正的转变，是理解领导不只意味着接管比赛。",
+                "en-US": "The deeper change was understanding that leadership meant more than taking over a game."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "career-summit",
+        "placementId": "timeline-04",
+        "type": "timeline",
+        "section": "timeline",
+        "order": 4,
+        "position": [
+          4.8,
+          1,
+          -8.5
+        ],
+        "yearLabel": "2008—2010",
+        "unlockAfter": "career-trials",
+        "title": {
+          "zh-CN": "重返巅峰",
+          "en-US": "Return to the Summit"
+        },
+        "prompt": {
+          "zh-CN": "开启第四章：重返巅峰",
+          "en-US": "Open chapter four: Summit"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "重返巅峰：让个人意志成为团队方向",
+            "en-US": "Return to the summit: turning will into shared direction"
+          },
+          "description": {
+            "zh-CN": "MVP、奥运经历和两座冠军构成了成熟领袖时期。",
+            "en-US": "An MVP, an Olympic experience and two titles marked the mature-leader era."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "更完整的阵容到来，也要求核心把苛刻标准转化为共同目标。",
+                "en-US": "A more complete roster arrived, requiring its leader to turn exacting standards into a shared goal."
+              }
+            },
+            {
+              "at": 6,
+              "text": {
+                "zh-CN": "失败过一次，再回到总决赛，准备方式因此变得更具体。",
+                "en-US": "After one Finals defeat, returning made every detail of preparation more concrete."
+              }
+            },
+            {
+              "at": 13,
+              "text": {
+                "zh-CN": "二〇〇九与二〇一〇，第四和第五座冠军完成新的证明。",
+                "en-US": "In 2009 and 2010, the fourth and fifth titles completed a new proof."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "career-farewell",
+        "placementId": "timeline-05",
+        "type": "timeline",
+        "section": "timeline",
+        "order": 5,
+        "position": [
+          -4.8,
+          1,
+          -12
+        ],
+        "yearLabel": "2011—2016",
+        "unlockAfter": "career-summit",
+        "title": {
+          "zh-CN": "伤病、谢幕与新章",
+          "en-US": "Injury, Farewell and a New Chapter"
+        },
+        "prompt": {
+          "zh-CN": "开启第五章：谢幕与新章",
+          "en-US": "Open chapter five: Farewell"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "谢幕：接受身体边界，保留竞争意志",
+            "en-US": "Farewell: accepting physical limits while keeping the competitive will"
+          },
+          "description": {
+            "zh-CN": "伤病改变了比赛方式，也把告别变成一次重新定义自我的过程。",
+            "en-US": "Injury changed the way he played and turned farewell into a process of redefining the self."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "跟腱重伤之后，回归不再只是赢球，也是对身体和耐心的重建。",
+                "en-US": "After the Achilles injury, returning meant rebuilding the body and patience, not only chasing wins."
+              }
+            },
+            {
+              "at": 6,
+              "text": {
+                "zh-CN": "告别赛季把二十年浓缩成一次与观众共同完成的回望。",
+                "en-US": "The farewell season compressed twenty years into a reflection shared with the audience."
+              }
+            },
+            {
+              "at": 13,
+              "text": {
+                "zh-CN": "离开球场，并不意味着停止学习和创作。",
+                "en-US": "Leaving the court did not mean stopping learning or creating."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "title-2000",
+        "placementId": "pillar-01",
+        "type": "honor",
+        "section": "championships",
+        "order": 1,
+        "position": [
+          -5,
+          1,
+          -20
+        ],
+        "yearLabel": "2000",
+        "unlockAfter": "career-farewell",
+        "title": {
+          "zh-CN": "第一冠 · 2000",
+          "en-US": "First Title · 2000"
+        },
+        "prompt": {
+          "zh-CN": "点亮第一冠",
+          "en-US": "Illuminate the first title"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "第一束光：站上冠军起点",
+            "en-US": "First light: reaching the championship starting line"
+          },
+          "description": {
+            "zh-CN": "第一次夺冠确认了潜力，也打开了更高标准。",
+            "en-US": "A first title confirmed possibility and opened a higher standard."
+          },
+          "durationSeconds": 12,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "第一次冠军，来自天赋、角色理解与团队信任的汇合。",
+                "en-US": "The first title came from talent, role awareness and team trust converging."
+              }
+            },
+            {
+              "at": 7,
+              "text": {
+                "zh-CN": "光柱已经点亮。",
+                "en-US": "The column is now illuminated."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "title-2001",
+        "placementId": "pillar-02",
+        "type": "honor",
+        "section": "championships",
+        "order": 2,
+        "position": [
+          -2.5,
+          1,
+          -20
+        ],
+        "yearLabel": "2001",
+        "unlockAfter": "title-2000",
+        "title": {
+          "zh-CN": "第二冠 · 2001",
+          "en-US": "Second Title · 2001"
+        },
+        "prompt": {
+          "zh-CN": "点亮第二冠",
+          "en-US": "Illuminate the second title"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "第二束光：将偶然变成持续",
+            "en-US": "Second light: turning success into continuity"
+          },
+          "description": {
+            "zh-CN": "卫冕要求比第一次成功更稳定。",
+            "en-US": "Defending a title demanded more stability than first achieving it."
+          },
+          "durationSeconds": 12,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "第二次抵达，证明冠军不是偶然停留的一晚。",
+                "en-US": "Returning proved that a title was not a single accidental night."
+              }
+            },
+            {
+              "at": 7,
+              "text": {
+                "zh-CN": "光柱已经点亮。",
+                "en-US": "The column is now illuminated."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "title-2002",
+        "placementId": "pillar-03",
+        "type": "honor",
+        "section": "championships",
+        "order": 3,
+        "position": [
+          0,
+          1,
+          -20
+        ],
+        "yearLabel": "2002",
+        "unlockAfter": "title-2001",
+        "title": {
+          "zh-CN": "第三冠 · 2002",
+          "en-US": "Third Title · 2002"
+        },
+        "prompt": {
+          "zh-CN": "点亮第三冠",
+          "en-US": "Illuminate the third title"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "第三束光：完成三连冠",
+            "en-US": "Third light: completing the three-peat"
+          },
+          "description": {
+            "zh-CN": "连续三年站到最后，考验的是整个体系。",
+            "en-US": "Standing last for three straight years tested an entire system."
+          },
+          "durationSeconds": 12,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "第三座冠军让一段王朝拥有完整轮廓。",
+                "en-US": "The third title gave the dynasty its complete outline."
+              }
+            },
+            {
+              "at": 7,
+              "text": {
+                "zh-CN": "光柱已经点亮。",
+                "en-US": "The column is now illuminated."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "title-2009",
+        "placementId": "pillar-04",
+        "type": "honor",
+        "section": "championships",
+        "order": 4,
+        "position": [
+          2.5,
+          1,
+          -20
+        ],
+        "yearLabel": "2009",
+        "unlockAfter": "title-2002",
+        "title": {
+          "zh-CN": "第四冠 · 2009",
+          "en-US": "Fourth Title · 2009"
+        },
+        "prompt": {
+          "zh-CN": "点亮第四冠",
+          "en-US": "Illuminate the fourth title"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "第四束光：以领袖身份归来",
+            "en-US": "Fourth light: returning as the leader"
+          },
+          "description": {
+            "zh-CN": "多年之后再次夺冠，意义来自新的责任。",
+            "en-US": "Winning again years later carried the meaning of a different responsibility."
+          },
+          "durationSeconds": 12,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "第四冠是漫长重建后的回答，也是成熟领导方式的结果。",
+                "en-US": "The fourth title answered a long rebuild and reflected mature leadership."
+              }
+            },
+            {
+              "at": 7,
+              "text": {
+                "zh-CN": "光柱已经点亮。",
+                "en-US": "The column is now illuminated."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "title-2010",
+        "placementId": "pillar-05",
+        "type": "honor",
+        "section": "championships",
+        "order": 5,
+        "position": [
+          5,
+          1,
+          -20
+        ],
+        "yearLabel": "2010",
+        "unlockAfter": "title-2009",
+        "title": {
+          "zh-CN": "第五冠 · 2010",
+          "en-US": "Fifth Title · 2010"
+        },
+        "prompt": {
+          "zh-CN": "点亮第五冠并开启下一空间",
+          "en-US": "Illuminate the fifth title and open the next space"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "第五束光：穿过最艰难的终局",
+            "en-US": "Fifth light: through the hardest finish"
+          },
+          "description": {
+            "zh-CN": "第五冠完成两连冠，也让五束光成为一条完整路径。",
+            "en-US": "The fifth title completed the repeat and turned five lights into one complete path."
+          },
+          "durationSeconds": 12,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "最后一场并不完美，但坚持防守、篮板和每一次回合。",
+                "en-US": "The final game was not perfect, but defense, rebounds and every possession endured."
+              }
+            },
+            {
+              "at": 7,
+              "text": {
+                "zh-CN": "五束光已经汇合，前方空间现已开放。",
+                "en-US": "Five lights have converged. The space ahead is now open."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "spirit-training",
+        "placementId": "spirit-01",
+        "type": "story",
+        "section": "spirit",
+        "order": 1,
+        "position": [
+          -4.5,
+          1,
+          -31
+        ],
+        "yearLabel": "TRAINING",
+        "unlockAfter": "title-2010",
+        "title": {
+          "zh-CN": "训练：在清晨之前",
+          "en-US": "Training: Before Dawn"
+        },
+        "prompt": {
+          "zh-CN": "聆听训练故事",
+          "en-US": "Listen to the training story"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "训练不是神话，是可以拆解的选择",
+            "en-US": "Training is not mythology; it is a sequence of choices"
+          },
+          "description": {
+            "zh-CN": "以主动安排时间、重复基本动作和复盘为核心的原创叙事。",
+            "en-US": "An original narrative about scheduling time, repeating fundamentals and reviewing the work."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "所谓更早开始，并不是为了制造传奇，而是给自己更多修正机会。",
+                "en-US": "Starting earlier was not about manufacturing legend, but creating more chances to correct the work."
+              }
+            },
+            {
+              "at": 8,
+              "text": {
+                "zh-CN": "重复只有在观察、反馈和调整之后，才会变成进步。",
+                "en-US": "Repetition becomes improvement only after observation, feedback and adjustment."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "spirit-injury",
+        "placementId": "spirit-02",
+        "type": "story",
+        "section": "spirit",
+        "order": 2,
+        "position": [
+          4.5,
+          1,
+          -31
+        ],
+        "yearLabel": "RECOVERY",
+        "unlockAfter": "title-2010",
+        "title": {
+          "zh-CN": "伤病：重新学习身体",
+          "en-US": "Injury: Learning the Body Again"
+        },
+        "prompt": {
+          "zh-CN": "聆听恢复故事",
+          "en-US": "Listen to the recovery story"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "恢复不是倒带，而是重建",
+            "en-US": "Recovery is not rewinding; it is rebuilding"
+          },
+          "description": {
+            "zh-CN": "低刺激呈现伤病后的耐心、挫折和身体边界。",
+            "en-US": "A low-stimulation account of patience, setbacks and physical boundaries after injury."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "伤病让熟悉的动作失去确定性，也迫使运动员重新认识身体。",
+                "en-US": "Injury takes certainty from familiar movement and forces an athlete to know the body again."
+              }
+            },
+            {
+              "at": 8,
+              "text": {
+                "zh-CN": "恢复的价值，不只在回到原点，也在学会接受新的边界。",
+                "en-US": "Recovery matters not only in returning, but in learning to accept new boundaries."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "spirit-persistence",
+        "placementId": "spirit-03",
+        "type": "story",
+        "section": "spirit",
+        "order": 3,
+        "position": [
+          -4.5,
+          1,
+          -36
+        ],
+        "yearLabel": "PERSISTENCE",
+        "unlockAfter": "title-2010",
+        "title": {
+          "zh-CN": "坚持：把压力变成方法",
+          "en-US": "Persistence: Turning Pressure into Method"
+        },
+        "prompt": {
+          "zh-CN": "聆听坚持故事",
+          "en-US": "Listen to the persistence story"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "坚持并不等于拒绝改变",
+            "en-US": "Persistence does not mean refusing to change"
+          },
+          "description": {
+            "zh-CN": "真正的坚持包含修正方向、求助和重新开始。",
+            "en-US": "Real persistence includes correcting direction, asking for help and beginning again."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "意志能让人继续，但方法决定继续是否有效。",
+                "en-US": "Will can keep someone moving; method determines whether movement is useful."
+              }
+            },
+            {
+              "at": 8,
+              "text": {
+                "zh-CN": "承认问题、调整计划，也是一种竞争力。",
+                "en-US": "Admitting a problem and changing the plan is also a competitive strength."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "spirit-creation",
+        "placementId": "spirit-04",
+        "type": "story",
+        "section": "spirit",
+        "order": 4,
+        "position": [
+          4.5,
+          1,
+          -36
+        ],
+        "yearLabel": "CREATION",
+        "unlockAfter": "title-2010",
+        "title": {
+          "zh-CN": "创作：离场之后继续表达",
+          "en-US": "Creation: Continuing to Speak After the Game"
+        },
+        "prompt": {
+          "zh-CN": "聆听创作故事",
+          "en-US": "Listen to the creation story"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "把比赛经验变成新的故事语言",
+            "en-US": "Turning game experience into a new language for stories"
+          },
+          "description": {
+            "zh-CN": "退役后的写作与影像创作，展示身份可以被重新组织。",
+            "en-US": "Writing and filmmaking after retirement showed that identity could be reorganized."
+          },
+          "durationSeconds": 18,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "退役不是叙事终点，而是换一种媒介继续学习。",
+                "en-US": "Retirement was not the end of the narrative, but learning through another medium."
+              }
+            },
+            {
+              "at": 8,
+              "text": {
+                "zh-CN": "创作让竞争经验不再只属于赛场，也能成为分享给下一代的故事。",
+                "en-US": "Creation let competitive experience become stories shared beyond the court and with a new generation."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "quiet-remembrance",
+        "placementId": "memorial-center",
+        "type": "memorial",
+        "section": "memorial",
+        "order": 1,
+        "position": [
+          0,
+          1,
+          -46
+        ],
+        "yearLabel": "REMEMBRANCE",
+        "unlockAfter": "title-2010",
+        "title": {
+          "zh-CN": "静谧纪念空间",
+          "en-US": "Quiet Remembrance"
+        },
+        "prompt": {
+          "zh-CN": "进入纪念与致意",
+          "en-US": "Enter remembrance"
+        },
+        "story": {
+          "heading": {
+            "zh-CN": "留一盏光，留一束花，留一句话",
+            "en-US": "Leave a light, a flower, or a few words"
+          },
+          "description": {
+            "zh-CN": "这里没有自动音乐和强刺激。所有纪念行为都由你主动选择。",
+            "en-US": "There is no automatic music or strong stimulation here. Every act of remembrance is your choice."
+          },
+          "durationSeconds": 10,
+          "cues": [
+            {
+              "at": 0,
+              "text": {
+                "zh-CN": "你可以安静停留，也可以点灯、献花或提交一条待审核留言。",
+                "en-US": "You may simply stay, or light a candle, leave flowers, or submit a message for review."
+              }
+            }
           ]
         }
       }

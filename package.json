@@ -14,6 +14,15 @@
     "test": "pnpm -r test",
     "assets:validate": "node tools/validate-assets.mjs",
     "assets:budget": "node tools/check-budgets.mjs",
+    "assets:kobe": "node tools/generate-kobe-assets.mjs && node tools/optimize-kobe-assets.mjs && node tools/publish-kobe-assets.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm assets:validate && pnpm assets:budget && pnpm build"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.4.2",
+    "@gltf-transform/core": "4.4.2",
+    "@gltf-transform/extensions": "4.4.2",
+    "ktx2-encoder": "0.6.0",
+    "sharp": "0.35.3",
+    "three": "0.185.1"
   }
 }
