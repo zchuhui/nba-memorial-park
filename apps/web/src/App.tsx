@@ -263,7 +263,7 @@ export default function App() {
   const autoTarget = tourActive
     ? manifest.zone.id === "park-entry"
       ? exit?.position
-      : ([0, 1, -4] as [number, number, number])
+      : ([0, 1, -0.8] as [number, number, number])
     : undefined;
 
   const onTourReached = () => {

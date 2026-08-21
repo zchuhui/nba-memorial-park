@@ -197,7 +197,9 @@ function PlayerController({ manifest, autoTarget, onNearExit, onNearExhibit, onP
 
   useEffect(() => {
     proximity.current = { exit: false, exhibit: false, prefetched: false, tourReached: false };
-  }, [manifest.zone.id, autoTarget]);
+    onNearExit(false);
+    onNearExhibit(false);
+  }, [manifest.zone.id, autoTarget, onNearExhibit, onNearExit]);
 
   useFrame(() => {
     const rigidBody = body.current;
@@ -277,14 +279,23 @@ function RuntimeMonitor({ onMessage }: { onMessage: (message: string) => void })
   const lastReport = useRef(performance.now());
 
   useEffect(() => {
-    void gl.compileAsync(scene, camera).catch(() => onMessage("Shader 预热不可用，已回退到按需编译。"));
+    const compileFrame = window.requestAnimationFrame(() => {
+      try {
+        gl.compile(scene, camera);
+      } catch {
+        onMessage("Shader 预热不可用，已回退到按需编译。");
+      }
+    });
     const canvas = gl.domElement;
     const onContextLost = (event: Event) => {
       event.preventDefault();
       onMessage("WebGL 上下文已丢失，建议切换 2D 导览。 ");
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
-    return () => canvas.removeEventListener("webglcontextlost", onContextLost);
+    return () => {
+      window.cancelAnimationFrame(compileFrame);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+    };
   }, [camera, gl, onMessage, scene]);
 
   useFrame((_, delta) => {
@@ -310,7 +321,7 @@ export function WorldExperience(props: WorldExperienceProps) {
       key={props.manifest.zone.id}
       camera={{ fov: 62, near: 0.1, far: 80, position: props.manifest.zone.spawn }}
       dpr={[1, profile.pixelRatioMax]}
-      shadows={profile.shadows}
+      shadows={profile.shadows ? "basic" : false}
       gl={{ antialias: !mobile, powerPreference: "high-performance" }}
     >
       <color attach="background" args={[props.manifest.zone.id === "park-entry" ? "#111827" : "#080a10"]} />

@@ -5,7 +5,7 @@
   "minClientVersion": "0.1.0",
   "zone": {
     "id": "memorial-gallery",
-    "title": { "zh-CN": "24 号传奇展厅（占位）", "en-US": "Legend No. 24 Gallery (Placeholder)" },
+    "title": { "zh-CN": "24 号传奇展厅 · 占位", "en-US": "Legend No. 24 · Placeholder" },
     "spawn": [0, 1.2, 5],
     "bounds": { "min": [-10, 0, -11], "max": [10, 8, 11] },
     "bundles": [
