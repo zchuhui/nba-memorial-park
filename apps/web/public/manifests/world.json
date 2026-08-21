@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "release-graybox-001",
+  "worldVersion": "2026.08.1",
+  "entryZoneId": "park-entry",
+  "zones": [
+    { "id": "park-entry", "manifestUrl": "/manifests/park-entry.json" },
+    { "id": "memorial-gallery", "manifestUrl": "/manifests/memorial-gallery.json" }
+  ]
+}

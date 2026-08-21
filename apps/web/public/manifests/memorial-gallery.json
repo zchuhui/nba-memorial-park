@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "release-graybox-001",
+  "worldVersion": "2026.08.1",
+  "minClientVersion": "0.1.0",
+  "zone": {
+    "id": "memorial-gallery",
+    "title": { "zh-CN": "24 号传奇展厅（占位）", "en-US": "Legend No. 24 Gallery (Placeholder)" },
+    "spawn": [0, 1.2, 5],
+    "bounds": { "min": [-10, 0, -11], "max": [10, 8, 11] },
+    "bundles": [
+      {
+        "id": "gallery-graybox",
+        "priority": "critical",
+        "kind": "procedural",
+        "url": "procedural://memorial-gallery",
+        "byteSize": 0,
+        "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dependencies": []
+      }
+    ],
+    "exits": [
+      {
+        "to": "park-entry",
+        "trigger": "portal-park",
+        "prefetchAt": 7,
+        "position": [0, 1, 9]
+      }
+    ],
+    "qualityProfiles": {
+      "mobile": { "pixelRatioMax": 1.15, "shadows": false },
+      "desktop": { "pixelRatioMax": 1.6, "shadows": true }
+    },
+    "exhibits": [
+      {
+        "id": "placeholder-legend-sculpture",
+        "placementId": "gallery-center-hero",
+        "type": "sculpture",
+        "title": { "zh-CN": "坚持的形状", "en-US": "The Shape of Perseverance" },
+        "prompt": { "zh-CN": "聆听占位故事", "en-US": "Listen to the placeholder story" },
+        "story": {
+          "heading": { "zh-CN": "把每一次重复，变成前进", "en-US": "Turn every repetition into progress" },
+          "durationSeconds": 38,
+          "cues": [
+            { "at": 0, "text": { "zh-CN": "这里还不是一座正式的球星雕塑。", "en-US": "This is not yet an official athlete sculpture." } },
+            { "at": 7, "text": { "zh-CN": "它是一块灰盒，用来验证空间、灯光、交互与声音。", "en-US": "It is a graybox used to verify space, light, interaction and sound." } },
+            { "at": 16, "text": { "zh-CN": "真正的纪念，不从夸张开始，而从准确、尊重和持续打磨开始。", "en-US": "A real memorial begins with accuracy, respect and persistent craft." } },
+            { "at": 27, "text": { "zh-CN": "当授权内容准备完成，这里将被替换为可追溯、可审核的正式叙事。", "en-US": "When licensed content is ready, this space will carry a traceable, reviewed story." } },
+            { "at": 36, "text": { "zh-CN": "灰盒验证完成。", "en-US": "Graybox verification complete." } }
+          ]
+        }
+      }
+    ]
+  }
+}

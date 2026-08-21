@@ -1,0 +1,19 @@
+{
+  "name": "nba-memorial-park",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @nba-memorial/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "assets:validate": "node tools/validate-assets.mjs",
+    "assets:budget": "node tools/check-budgets.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm assets:validate && pnpm assets:budget && pnpm build"
+  }
+}

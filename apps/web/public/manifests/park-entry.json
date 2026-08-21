@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "release-graybox-001",
+  "worldVersion": "2026.08.1",
+  "minClientVersion": "0.1.0",
+  "zone": {
+    "id": "park-entry",
+    "title": { "zh-CN": "中央公园入口", "en-US": "Central Park Entrance" },
+    "spawn": [0, 1.2, 8],
+    "bounds": { "min": [-12, 0, -13], "max": [12, 10, 13] },
+    "bundles": [
+      {
+        "id": "park-graybox",
+        "priority": "critical",
+        "kind": "procedural",
+        "url": "procedural://park-entry",
+        "byteSize": 0,
+        "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dependencies": []
+      }
+    ],
+    "exits": [
+      {
+        "to": "memorial-gallery",
+        "trigger": "portal-gallery",
+        "prefetchAt": 8,
+        "position": [0, 1, -9]
+      }
+    ],
+    "qualityProfiles": {
+      "mobile": { "pixelRatioMax": 1.25, "shadows": false },
+      "desktop": { "pixelRatioMax": 1.75, "shadows": true }
+    },
+    "exhibits": []
+  }
+}
